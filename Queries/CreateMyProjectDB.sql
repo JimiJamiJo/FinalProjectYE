@@ -1,0 +1,31 @@
+﻿PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS Users
+(
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Username TEXT NOT NULL UNIQUE,
+    Password TEXT NOT NULL,
+    FirstName TEXT NOT NULL,
+    LastName TEXT NOT NULL,
+    Email TEXT,
+    Role TEXT NOT NULL DEFAULT 'Guest'
+);
+
+CREATE TABLE IF NOT EXISTS Tasks
+(
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    UserId INTEGER NOT NULL,
+    Title TEXT NOT NULL,
+    Description TEXT,
+    DueDate TEXT NOT NULL,
+    Category TEXT,
+    RepeatType TEXT DEFAULT 'None',
+    IsCompleted INTEGER DEFAULT 0,
+    Priority INTEGER DEFAULT 0,
+
+    FOREIGN KEY (UserId) REFERENCES Users(Id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS IX_Tasks_UserId
+ON Tasks(UserId);

@@ -1,5 +1,4 @@
-﻿
-namespace FinalProjectYE;
+﻿namespace FinalProjectYE;
 
 public partial class AppShell : Shell
 {

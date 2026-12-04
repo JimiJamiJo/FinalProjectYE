@@ -1,5 +1,4 @@
-﻿
-namespace FinalProjectYE.ViewModels;
+﻿namespace FinalProjectYE.ViewModels;
 
 public class CalendarViewModel : BaseViewModel
 {
